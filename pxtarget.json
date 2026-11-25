@@ -285,6 +285,11 @@
                 "localHostUrl": "http://localhost:3000/microbit-robot/?parentOrigin=$PARENT_ORIGIN$",
                 "aspectRatio": 1.22,
                 "permanent": true
+            },
+            "jacdac/pxt-jacdac": {
+                "url": "https://192.168.86.48:8444/tools/makecode-sim/?webble=1",
+                "aspectRatio": 0.94,
+                "permanent": true
             }
         },
         "testSimulatorExtensions": {},

@@ -49,6 +49,29 @@ pxt.editor.initExtensionsAsync = function (opts: pxt.editor.ExtensionOptions): P
     res.mkPacketIOWrapper = hostLink.mkPacketIOWrapper;
     hostLink.initHostLink();
     res.blocklyPatch = patch.patchBlocks;
+    allowBluetoothInJacdacDashboard();
     // res.showProgramTooLargeErrorAsync = dialogs.showProgramTooLargeErrorAsync;
     return Promise.resolve<pxt.editor.ExtensionResult>(res);
+}
+
+// pxt creates simulator iframes with allow="autoplay;microphone", which blocks Web Bluetooth
+// in the Jacdac dashboard next to the simulator. Add "bluetooth" to the dashboard's frame;
+// createFrame() returns it before it is attached, so the policy applies to its first load.
+function allowBluetoothInJacdacDashboard() {
+    const driver = (window as any).pxsim?.SimulatorDriver?.prototype;
+    const createFrame = driver?.createFrame;
+    if (typeof createFrame !== "function") {
+        pxt.log("jacdac: SimulatorDriver.createFrame not found, dashboard can't use Bluetooth");
+        return;
+    }
+    driver.createFrame = function (...args: any[]) {
+        const wrapper: HTMLElement = createFrame.apply(this, args);
+        const frame = wrapper?.querySelector("iframe");
+        if (frame && /\/tools\/makecode-sim\//.test(frame.src)) {
+            const allow = frame.getAttribute("allow") || "";
+            if (!/(^|;)\s*bluetooth\b/.test(allow))
+                frame.setAttribute("allow", allow ? `${allow};bluetooth` : "bluetooth");
+        }
+        return wrapper;
+    };
 }

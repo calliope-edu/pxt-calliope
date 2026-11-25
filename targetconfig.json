@@ -672,12 +672,7 @@
                 "hidden": true
             },
 
-            "jacdac/pxt-jacdac": {
-                "simx": {
-                    "sha": "1804c0b3d2976935c476f3b6d425b554a20fa814",
-                    "devUrl": "https://jacdac.github.io/jacdac-docs/tools/makecode-sim/"
-                }
-            },
+            "jacdac/pxt-jacdac": {},
             "jacdac/pxt-jacdac-test": {
                 "hidden": true,
                 "simx": {
