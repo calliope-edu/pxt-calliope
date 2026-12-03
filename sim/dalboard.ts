@@ -249,19 +249,21 @@ namespace pxsim {
                     });
                 });
             }
+            // The "motor on at %" block (motors.motorPower, trackArgs=0) is the only thing that
+            // shows a motor on the v2 board; on v3 it drives both M0 and M1. Detect it separately
+            // from dualMotorPower: its fnArgs key contains "motorPower" but not "dualMotorPower".
+            this.singleMotorUsed = false;
+            if (fnArgs)
+                this.singleMotorUsed = Object.keys(fnArgs).some(k =>
+                    k.indexOf("motorPower") >= 0 && k.indexOf("dualMotorPower") < 0);
+            if (this.singleMotorUsed)
+                this.motorUsed = [true, true];
+
             // Fallback: program uses motors but the channel couldn't be resolved -> show both.
             const anyMotor = (cmpsList && cmpsList.indexOf("motor") >= 0)
                 || (msg.builtinParts && msg.builtinParts.indexOf("motor") >= 0);
             if (anyMotor && !this.motorUsed[0] && !this.motorUsed[1])
                 this.motorUsed = [true, true];
-
-            // The v1/v2 single-motor block (motors.motorPower, trackArgs=0) is the only thing that
-            // shows a motor on the v2 board. Detect it separately from dualMotorPower: its fnArgs
-            // key contains "motorPower" but not "dualMotorPower".
-            this.singleMotorUsed = false;
-            if (fnArgs)
-                this.singleMotorUsed = Object.keys(fnArgs).some(k =>
-                    k.indexOf("motorPower") >= 0 && k.indexOf("dualMotorPower") < 0);
 
             const opts: visuals.BoardHostOpts = {
                 state: this,

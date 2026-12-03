@@ -1343,8 +1343,7 @@ namespace pxsim.visuals {
         // M1_DIR for reverse, so the active pin gives the speed and which one gives the direction.
         private updateSingleMotor(ec: pxsim.EdgeConnectorState, state: pxsim.DalBoard) {
             // Only the v1/v2 single-motor block (motors.motorPower) shows a motor on the v2 board.
-            // The v3 dualMotorPower block deliberately shows nothing here, even though both drive
-            // the same DRV8837 pins at runtime — the distinction is which block the program uses.
+            // The v3 dualMotorPower block is a no-op on v1/v2, so it shows nothing here.
             const show = !!state.singleMotorUsed;
 
             // M0+ pad and M0- pad (silk M1+) centres in the v2 artwork; body sits below, centred.
